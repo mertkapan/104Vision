@@ -1,0 +1,15 @@
+[package]
+name = "vision-sr-quality"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vision-core.workspace = true
+vision-sr.workspace = true
+vision-gpu.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+pollster = "0.3"

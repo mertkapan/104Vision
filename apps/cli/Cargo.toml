@@ -1,0 +1,22 @@
+[package]
+name = "vision-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "104vision"
+path = "src/main.rs"
+
+[dependencies]
+ctrlc = "3.4"
+image.workspace = true
+pollster = "0.3"
+serde.workspace = true
+serde_json.workspace = true
+vision-adaptive.workspace = true
+vision-core.workspace = true
+vision-engine.workspace = true
+vision-gpu.workspace = true
+vision-media.workspace = true

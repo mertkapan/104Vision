@@ -1,0 +1,14 @@
+/target/
+**/node_modules/
+/apps/desktop/dist/
+/apps/desktop/tsconfig.tsbuildinfo
+/artifacts/
+/ANR-FG-V.B20/
+/gui.png
+/logo.png
+/_probe/
+/_probe_write.txt
+/docs/_probe.toml
+/docs/_size_probe.md
+*.log
+.DS_Store

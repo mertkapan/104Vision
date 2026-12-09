@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vision-core",
+    "crates/vision-sr",
+    "crates/vision-dr",
+    "crates/vision-nr",
+    "crates/vision-adaptive",
+    "crates/vision-gpu",
+    "crates/vision-media",
+    "crates/vision-engine",
+    "crates/vision-sdk",
+    "crates/vision-fg",
+    "apps/cli",
+    "benchmarks/sr-quality",
+    "benchmarks/frame-interpolation",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+vision-core = { path = "crates/vision-core" }
+vision-sr = { path = "crates/vision-sr" }
+vision-dr = { path = "crates/vision-dr" }
+vision-nr = { path = "crates/vision-nr" }
+vision-adaptive = { path = "crates/vision-adaptive" }
+vision-gpu = { path = "crates/vision-gpu" }
+vision-media = { path = "crates/vision-media" }
+vision-fg = { path = "crates/vision-fg" }
+vision-engine = { path = "crates/vision-engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1.0"
+rayon = "1.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tiff", "webp"] }
+wgpu = "=0.20.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

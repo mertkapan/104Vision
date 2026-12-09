@@ -1,0 +1,38 @@
+[package]
+name = "vision-desktop"
+version = "0.1.0"
+description = "104Vision local image enhancement desktop prototype"
+authors = ["104Vision contributors"]
+license.workspace = true
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+name = "vision_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+image = { workspace = true }
+serde = { workspace = true }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tokio = { version = "1", features = ["sync"] }
+vision-adaptive = { workspace = true }
+vision-core = { workspace = true }
+vision-dr = { workspace = true }
+vision-engine = { workspace = true }
+vision-gpu = { workspace = true }
+vision-media = { workspace = true }
+vision-nr = { workspace = true }
+vision-sr = { workspace = true }
+
+[dev-dependencies]
+pollster = "0.3"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

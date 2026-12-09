@@ -1,0 +1,16 @@
+[package]
+name = "vision-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Frame-processing integration API for 104Vision host applications"
+
+[dependencies]
+vision-adaptive.workspace = true
+vision-core.workspace = true
+vision-engine.workspace = true
+vision-gpu.workspace = true
+
+[dev-dependencies]
+pollster = "0.3"

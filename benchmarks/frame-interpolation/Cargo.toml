@@ -1,0 +1,13 @@
+[package]
+name = "vision-fg-benchmark"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+vision-core.workspace = true
+vision-fg.workspace = true
+vision-media.workspace = true

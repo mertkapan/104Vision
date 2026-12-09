@@ -1,0 +1,11 @@
+[package]
+name = "vision-adaptive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vision-core.workspace = true
+vision-sr.workspace = true
+serde.workspace = true
