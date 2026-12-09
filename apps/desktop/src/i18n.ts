@@ -41,6 +41,11 @@ const messages = {
     liveCpuFallbackNotice: "WebGL2 kullanılamıyor; kareler 2D canvas ile gösteriliyor, canlı görüntü iyileştirmesi kapalı.",
     liveShaderError: "Canlı shader karesi çizilemedi: {reason}", liveStreamError: "FFmpeg canlı kare akışı açılamadı: {reason}",
     videoStartError: "Video başlatılamadı: {reason}", fullscreenError: "Tam ekran açılamadı: {reason}",
+    jobsTitle: "Bu oturumdaki işler", jobsDescription: "Tamamlanan görsel ve video işlemlerini yeniden açıp karşılaştırabilir veya kaydedebilirsin.",
+    jobsEmptyTitle: "Henüz tamamlanan işlem yok", jobsEmptyDescription: "Bir görsel veya video seçip işlediğinde sonucu burada görebilirsin.", averageFps: "ortalama FPS", framesUnit: "kare",
+    aboutToday: "Bugün çalışanlar", aboutTodayCopy: "Görseller ve video kareleri Bicubic, Lanczos3 ve adaptif kenar sınırlamalı yükseltme ile işlenir. GPU yolu kullanılamadığında CPU yöntemi devreye girer. Bu yöntemler yapay zekâ modeli değildir.",
+    aboutPlanned: "Geliştirme aşamasında", aboutPlannedCopy: "Video işleme, kaynak kare zamanlarını MKV’nin milisaniye çözünürlüğünde korur ve uyumlu ses ile altyazı akışlarını kopyalar. Deneysel CPU ara kare seçeneği yalnızca sabit kare hızlı kaynaklarda çalışır ve üretim kalitesinde bir kare üretim modeli değildir. YouTube bağlantıları resmi oynatıcıda önizlenir; URL medyasını işleme ve öğrenilmiş modeller sonraki aşamalardadır.",
+    aboutVersion: "Sürüm 0.1.0 · Yerel prototip",
   },
   en: {
     language: "Language", navigation: "Main navigation", home: "Home", jobs: "Jobs", settings: "Settings", about: "About",
@@ -80,6 +85,11 @@ const messages = {
     liveCpuFallbackNotice: "WebGL2 is unavailable; frames are shown on a 2D canvas without live image enhancement.",
     liveShaderError: "Could not draw the live shader frame: {reason}", liveStreamError: "Could not open the FFmpeg live frame stream: {reason}",
     videoStartError: "Could not start video: {reason}", fullscreenError: "Could not enter fullscreen: {reason}",
+    jobsTitle: "Jobs in this session", jobsDescription: "Reopen completed image and video jobs to compare or save their results.",
+    jobsEmptyTitle: "No completed jobs yet", jobsEmptyDescription: "Processed images and videos will appear here.", averageFps: "average FPS", framesUnit: "frames",
+    aboutToday: "Available today", aboutTodayCopy: "Images and video frames use Bicubic, Lanczos3, and adaptive edge-limited scaling. The CPU method is used when the GPU path is unavailable. These methods are not AI models.",
+    aboutPlanned: "In development", aboutPlannedCopy: "Video processing preserves source frame timestamps to Matroska's millisecond time base and copies compatible audio and subtitle streams. Experimental CPU frame interpolation works only with constant-frame-rate sources and is not a production frame-generation model. YouTube links use the official player for preview; URL media processing and learned models are later work.",
+    aboutVersion: "Version 0.1.0 · Local prototype",
   },
   az: {
     language: "Dil", navigation: "Əsas menyu", home: "Əsas səhifə", jobs: "Əməliyyatlar", settings: "Parametrlər", about: "Haqqında",
@@ -119,6 +129,11 @@ const messages = {
     liveCpuFallbackNotice: "WebGL2 əlçatan deyil; kadrlar 2D canvas-da canlı təsvir yaxşılaşdırması olmadan göstərilir.",
     liveShaderError: "Canlı shader kadrı çəkilə bilmədi: {reason}", liveStreamError: "FFmpeg canlı kadr axını açıla bilmədi: {reason}",
     videoStartError: "Video başlatmaq mümkün olmadı: {reason}", fullscreenError: "Tam ekrana keçmək mümkün olmadı: {reason}",
+    jobsTitle: "Bu sessiyadakı işlər", jobsDescription: "Tamamlanmış şəkil və video işlərini müqayisə etmək və ya saxlamaq üçün yenidən açın.",
+    jobsEmptyTitle: "Hələ tamamlanmış iş yoxdur", jobsEmptyDescription: "Emal edilmiş şəkil və videolar burada görünəcək.", averageFps: "orta FPS", framesUnit: "kadr",
+    aboutToday: "Hazırda işləyənlər", aboutTodayCopy: "Şəkillər və video kadrları Bicubic, Lanczos3 və adaptiv kənar məhdudlaşdırmalı ölçüləndirmə ilə emal olunur. GPU yolu olmadıqda CPU üsulu istifadə edilir. Bu üsullar süni intellekt modeli deyil.",
+    aboutPlanned: "İnkişaf mərhələsində", aboutPlannedCopy: "Video emalı mənbə kadrlarının vaxtlarını Matroska-nın millisaniyə zaman bazasında saxlayır və uyğun audio və altyazı axınlarını köçürür. Eksperimental CPU aralıq kadr interpolasiyası yalnız sabit kadr tezlikli mənbələrdə işləyir və istehsal səviyyəli kadr yaratma modeli deyil. YouTube keçidləri önizləmə üçün rəsmi oynatıcıdan istifadə edir; URL mediasının emalı və öyrədilmiş modellər sonrakı işlərdir.",
+    aboutVersion: "Versiya 0.1.0 · Yerli prototip",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

@@ -35,3 +35,15 @@ test("video workflow guidance is translated in all supported locales", () => {
   assert.match(translate("en", "liveDescription"), /Catmull–Rom bicubic/);
   assert.match(translate("az", "liveDescription"), /Catmull–Rom bicubic/);
 });
+
+test("job history and about pages are translated in all supported locales", () => {
+  const keys = [
+    "jobsTitle", "jobsDescription", "jobsEmptyTitle", "jobsEmptyDescription", "framesUnit", "averageFps",
+    "aboutToday", "aboutTodayCopy", "aboutPlanned", "aboutPlannedCopy", "aboutVersion",
+  ];
+  for (const key of keys) {
+    const values = [translate("tr", key), translate("en", key), translate("az", key)];
+    assert.ok(values.every((value) => value.length >= 3 && value !== key), `${key} should be translated in every locale`);
+    assert.equal(new Set(values).size, 3, `${key} should not fall back to the same copy in multiple locales`);
+  }
+});

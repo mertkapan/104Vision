@@ -1,5 +1,6 @@
 # Changelog
 
+- Localized job history, its empty state and frame/FPS units, plus the About page's current capabilities and limitations in Turkish, English, and Azerbaijani. Added translation regression coverage; photo/link guidance and broader language support remain open.
 - Improved video thumbnail failure reporting: FFmpeg errors with empty stderr now include the process exit code, which makes codec/decoder startup failures diagnosable instead of showing a blank `ffmpeg hatası:` message.
 - Verified the latest Windows diagnostic EXE with the generated five-second 640×360 SDR MPEG-4 fixture: WebView codec rejection automatically switched to the local FFmpeg fallback, changing frames rendered through the end, and the UI reported 24 FPS. This synthetic runtime check does not establish real-footage quality or sustained performance.
 

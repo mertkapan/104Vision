@@ -617,20 +617,20 @@ export default function App() {
           setPage("home");
           setNotice("");
           setError("");
-        }} />}
+        }} t={t} />}
         {page === "settings" && <SettingsPage status={status} statusError={statusError} onRefresh={() => void refreshStatus()} locale={locale} onLocaleChange={setLocale} t={t} />}
-        {page === "about" && <AboutPage />}
+        {page === "about" && <AboutPage t={t} />}
       </main>
     </div>
   );
 }
 
-function JobsPage({ history, onOpen }: { history: HistoryEntry[]; onOpen: (item: HistoryEntry) => void }) {
+function JobsPage({ history, onOpen, t }: { history: HistoryEntry[]; onOpen: (item: HistoryEntry) => void; t: (key: Parameters<typeof translate>[1]) => string }) {
   return (
     <section className="secondary-page">
-      <div className="page-intro"><div className="page-icon"><Activity /></div><div><h2>Bu oturumdaki işler</h2><p>Tamamlanan görsel ve video işlemlerini yeniden açıp karşılaştırabilir veya kaydedebilirsin.</p></div></div>
-      {history.length === 0 ? <div className="empty-list"><Layers3 size={24} /><strong>Henüz tamamlanan işlem yok</strong><span>Bir görsel veya video seçip işlediğinde sonucu burada görebilirsin.</span></div> : (
-        <div className="job-list">{history.map((item) => <button className="job-row" key={item.report.id} onClick={() => onOpen(item)}><span className="job-check">{item.kind === "video" ? <FileVideo size={16} /> : <FileImage size={16} />}</span><div><strong>{item.kind === "video" ? `${item.selection.data.name} · ${item.report.frames} → ${item.report.outputFrames} kare` : `${item.selection.data.name} · ${item.report.sourceWidth} × ${item.report.sourceHeight} → ${item.report.outputWidth} × ${item.report.outputHeight}`}</strong><small>{item.report.algorithms.join(" + ")} · {item.report.backend} · {item.report.contentKind}{item.kind === "video" ? ` · ${item.report.fps.toFixed(2)} ortalama FPS` : ""}</small></div><span className="job-time">{item.report.elapsedMs.toFixed(0)} ms</span><ChevronRight size={17} /></button>)}</div>
+      <div className="page-intro"><div className="page-icon"><Activity /></div><div><h2>{t("jobsTitle")}</h2><p>{t("jobsDescription")}</p></div></div>
+      {history.length === 0 ? <div className="empty-list"><Layers3 size={24} /><strong>{t("jobsEmptyTitle")}</strong><span>{t("jobsEmptyDescription")}</span></div> : (
+        <div className="job-list">{history.map((item) => <button className="job-row" key={item.report.id} onClick={() => onOpen(item)}><span className="job-check">{item.kind === "video" ? <FileVideo size={16} /> : <FileImage size={16} />}</span><div><strong>{item.kind === "video" ? `${item.selection.data.name} · ${item.report.frames} → ${item.report.outputFrames} ${t("framesUnit")}` : `${item.selection.data.name} · ${item.report.sourceWidth} × ${item.report.sourceHeight} → ${item.report.outputWidth} × ${item.report.outputHeight}`}</strong><small>{item.report.algorithms.join(" + ")} · {item.report.backend} · {item.report.contentKind}{item.kind === "video" ? ` · ${item.report.fps.toFixed(2)} ${t("averageFps")}` : ""}</small></div><span className="job-time">{item.report.elapsedMs.toFixed(0)} ms</span><ChevronRight size={17} /></button>)}</div>
       )}
     </section>
   );
@@ -660,11 +660,11 @@ function SettingsPage({ status, statusError, onRefresh, locale, onLocaleChange, 
   );
 }
 
-function AboutPage() {
+function AboutPage({ t }: { t: (key: Parameters<typeof translate>[1]) => string }) {
   return (
     <section className="secondary-page about-page">
       <div className="about-brand"><img src="/104vision-mark.png" alt="" /><div><h2>104<span className="brand-v">V</span>ision</h2><p>Beyond Resolution.</p></div></div>
-      <div className="about-copy"><h3>Bugün çalışanlar</h3><p>Görseller ve video kareleri için Bicubic, Lanczos3 ve adaptif kenar sınırlamalı yükseltme. GPU yolu desteklenmediğinde CPU yöntemi kullanılır. Yöntemler yapay zekâ modeli değildir.</p><h3>Geliştirme aşamasında</h3><p>Video işleme kaynak kare zamanlarını MKV’nin milisaniye çözünürlüğünde korur ve uyumlu ses/altyazı akışlarını kopyalar. Deneysel CPU ara kare seçeneği yalnızca sabit kare hızlı kaynaklarda çalışır ve üretim kalitesinde FG modeli değildir. YouTube bağlantıları yalnızca resmi oynatıcıda önizlenir; URL medyasını işleme ve öğrenilmiş modeller sonraki aşamalardadır.</p><p className="about-version">Sürüm 0.1.0 · Yerel prototip</p></div>
+      <div className="about-copy"><h3>{t("aboutToday")}</h3><p>{t("aboutTodayCopy")}</p><h3>{t("aboutPlanned")}</h3><p>{t("aboutPlannedCopy")}</p><p className="about-version">{t("aboutVersion")}</p></div>
     </section>
   );
 }
